@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест — Тайны океана</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Проверь свои знания об океане</h1>
+    <a href="index.html">На главную</a>
+</header>
+
+<main class="quiz">
+    <h2>Насколько хорошо ты знаешь подводный мир?</h2>
+
+    <form id="quizForm">
+        <p>1. Какой океан самый большой?</p>
+        <label><input type="radio" name="q1" value="1"> Тихий</label><br>
+        <label><input type="radio" name="q1" value="0"> Индийский</label><br>
+
+        <p>2. Какое животное является самым крупным?</p>
+        <label><input type="radio" name="q2" value="1"> Синий кит</label><br>
+        <label><input type="radio" name="q2" value="0"> Дельфин</label><br>
+
+        <p>3. Где живут кораллы?</p>
+        <label><input type="radio" name="q3" value="1"> В море</label><br>
+        <label><input type="radio" name="q3" value="0"> В пустыне</label><br>
+
+        <p>4. Сколько океанов на Земле?</p>
+        <label><input type="radio" name="q4" value="1"> Пять</label><br>
+        <label><input type="radio" name="q4" value="0"> Два</label><br>
+
+        <p>5. Какое животное имеет панцирь?</p>
+        <label><input type="radio" name="q5" value="1"> Морская черепаха</label><br>
+        <label><input type="radio" name="q5" value="0"> Медуза</label><br>
+
+        <button type="submit">Проверить ответы</button>
+    </form>
+
+    <h2 id="result"></h2>
+</main>
+
+<script src="script.js"></script>
+<script>
+document.getElementById("quizForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let score = 0;
+
+    for (let i = 1; i <= 5; i++) {
+        const answer = document.querySelector('input[name="q' + i + '"]:checked');
+
+        if (!answer) {
+            document.getElementById("result").textContent = "Ответь на все вопросы!";
+            return;
+        }
+
+        score += Number(answer.value);
+    }
+
+    document.getElementById("result").textContent = "Твой результат: " + score + " из 5!";
+});
+</script>
+</body>
+</html>

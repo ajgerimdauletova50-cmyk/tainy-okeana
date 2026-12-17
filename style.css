@@ -1,0 +1,958 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #031522;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* ШАПКА */
+
+header {
+    width: 100%;
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #061d2b;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #63d9ed;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #63d9ed;
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
+
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background:
+    linear-gradient(90deg, rgba(1,15,28,0.95), rgba(1,15,28,0.3)),
+    url("https://images.unsplash.com/photo-1530053969600-caed2596d242?w=1600");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.subtitle {
+    color: #63d9ed;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 85px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.description {
+    font-size: 19px;
+    line-height: 1.7;
+    color: #d1e4ed;
+    margin-bottom: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 17px 30px;
+    background: #087f9e;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #11b6d0;
+    transform: translateY(-5px);
+}
+
+/* РАЗДЕЛЫ */
+
+section {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+section h2 {
+    color: #63d9ed;
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+section p {
+    color: #c4d9e4;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* ПОДВАЛ */
+
+footer {
+    background: #061d2b;
+    padding: 30px;
+    text-align: center;
+    color: #8caab8;
+}
+
+/* ТЕЛЕФОН */
+
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    h1 {
+        font-size: 55px;
+    }
+
+    .hero {
+        padding: 60px 7%;
+    }
+}
+/* СТРАНИЦА ОКЕАНОВ */
+
+.ocean-page {
+    min-height: 100vh;
+    background: #031522;
+}
+
+.ocean-page > h1 {
+    color: #63d9ed;
+    font-size: 48px;
+}
+
+.ocean-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 50px 0;
+}
+
+.ocean-card {
+    background: #0a293b;
+    border: 1px solid #17475d;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.ocean-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px #087f9e55;
+}
+
+.ocean-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.ocean-card h2 {
+    font-size: 22px;
+    padding: 20px 10px 5px;
+}
+
+.ocean-card p {
+    padding: 10px 20px 25px;
+    font-size: 15px;
+}
+
+@media (max-width: 800px) {
+    .ocean-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .ocean-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ГАЛЕРЕЯ */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 45px 0;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 1px solid #17475d;
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 10px 25px #087f9e66;
+}
+
+@media (max-width: 700px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* УВЕЛИЧЕНИЕ ФОТОГРАФИЙ */
+
+.photo-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0, 8, 18, 0.95);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.photo-modal img {
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 15px;
+}
+
+.close-photo {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    font-size: 50px;
+    color: white;
+    cursor: pointer;
+}
+/* ПОИСК */
+
+.search-section {
+    background: #061d2b;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #28718a;
+    border-radius: 12px;
+    background: #0a293b;
+    color: white;
+    font-size: 16px;
+}
+
+.search-box button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 12px;
+    background: #087f9e;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background: #11b6d0;
+}
+
+#searchResult {
+    color: #63d9ed;
+    margin-top: 15px;
+}
+/* ПОДВОДНЫЕ ПУЗЫРЬКИ */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+/* РАБОЧАЯ АНИМАЦИЯ ПУЗЫРЬКОВ */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.bubbles {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bubbles span {
+    position: absolute;
+    bottom: -40px;
+    left: var(--left);
+    width: var(--size);
+    height: var(--size);
+    border: 2px solid rgba(99, 217, 237, 0.8);
+    border-radius: 50%;
+    animation: oceanBubbles var(--speed) linear infinite;
+    animation-delay: var(--delay);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+}
+
+@keyframes oceanBubbles {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-300px) translateX(20px);
+    }
+
+    100% {
+        transform: translateY(-700px) translateX(-15px);
+        opacity: 0;
+    }
+}
+/* КАРТОЧКИ ФАКТОВ */
+
+.fact-card {
+    padding: 30px 20px;
+}
+
+.fact-icon {
+    font-size: 55px;
+    margin: 15px 0;
+}
+
+.fact-card:hover {
+    background: #10405a;
+    transform: translateY(-10px);
+    transition: 0.4s;
+}
+.quiz {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 25px;
+    color: white;
+}
+
+.quiz label {
+    display: inline-block;
+    padding: 10px;
+    cursor: pointer;
+    color: white;
+}
+
+.quiz input[type="radio"] {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.quiz button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    cursor: pointer;
+}
+/* СЛАЙДЕР ОКЕАНА */
+
+.ocean-slider {
+    padding: 60px 7%;
+    text-align: center;
+    background: linear-gradient(180deg, #061e35, #073b55);
+}
+
+.ocean-slider h2 {
+    color: #ffffff;
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+.slider {
+    position: relative;
+    max-width: 1100px;
+    height: 480px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+}
+
+.slide {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.slide.active {
+    display: block;
+    animation: oceanFade 0.7s ease;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slide-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 45px 20px;
+    color: white;
+    background: linear-gradient(transparent, rgba(0, 20, 40, 0.9));
+}
+
+.slide-text h3 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.slide-text p {
+    font-size: 18px;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    color: #06344d;
+    font-size: 23px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider-btn:hover {
+    background: #19d5d0;
+    transform: translateY(-50%) scale(1.12);
+}
+
+.prev {
+    left: 18px;
+}
+
+.next {
+    right: 18px;
+}
+
+@keyframes oceanFade {
+    from {
+        opacity: 0;
+        transform: scale(1.03);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .slider {
+        height: 320px;
+    }
+
+    .ocean-slider h2 {
+        font-size: 26px;
+    }
+
+    .slide-text h3 {
+        font-size: 23px;
+    }
+}
+/* ИНТЕРЕСНЫЕ ФАКТЫ */
+
+.facts-section {
+    padding: 70px 7%;
+    background: #061e35;
+    text-align: center;
+}
+
+.facts-section h2 {
+    color: #ffffff;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.facts-intro {
+    color: #a9dce9;
+    font-size: 17px;
+    margin-bottom: 40px;
+}
+
+.facts-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.fact-card {
+    background: linear-gradient(145deg, #104b68, #092e49);
+    padding: 30px 22px;
+    border-radius: 22px;
+    border: 1px solid rgba(100, 220, 240, 0.2);
+    transition: 0.35s;
+}
+
+.fact-card:hover {
+    transform: translateY(-10px);
+    background: linear-gradient(145deg, #087b91, #104b68);
+    box-shadow: 0 12px 30px rgba(0, 200, 220, 0.2);
+}
+
+.fact-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.fact-card h3 {
+    color: #55e5ed;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.fact-card p {
+    color: #e1f5fa;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+    .facts-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .facts-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* ВИКТОРИНА */
+
+.quiz-section {
+    padding: 70px 7%;
+    text-align: center;
+    background: linear-gradient(180deg, #073b55, #061e35);
+}
+
+.quiz-section h2 {
+    color: white;
+    font-size: 36px;
+}
+
+.quiz-section > p {
+    color: #b7e9f2;
+    margin: 15px 0 35px;
+}
+
+.quiz-box {
+    max-width: 700px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 25px;
+    background: #104b68;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+}
+
+.quiz-box h3 {
+    color: white;
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.answers {
+    display: grid;
+    gap: 14px;
+}
+
+.answers button {
+    padding: 16px;
+    border: 2px solid #42cbd8;
+    border-radius: 13px;
+    background: #0b3652;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.answers button:hover:not(:disabled) {
+    background: #087b91;
+}
+
+.answers button.correct {
+    background: #087b65;
+    border-color: #55e5a7;
+}
+
+#quiz-result {
+    color: #75f0e7;
+    font-size: 18px;
+    margin: 22px 0;
+}
+
+#next-question {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #27d5d0;
+    color: #06344d;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#next-question:hover {
+    transform: scale(1.05);
+    background: #78f4e9;
+}
+/* ПЯТЬ ОКЕАНОВ */
+
+.oceans-section {
+    padding: 70px 7%;
+    background: #082b43;
+    text-align: center;
+}
+
+.oceans-section h2 {
+    color: white;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.oceans-subtitle {
+    color: #a9dce9;
+    margin-bottom: 40px;
+}
+
+.oceans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.ocean-card {
+    background: #104b68;
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: left;
+    transition: 0.35s;
+    border: 1px solid rgba(100,220,240,0.2);
+}
+
+.ocean-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 12px 30px rgba(0,200,220,0.2);
+}
+
+.ocean-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.ocean-info {
+    padding: 23px;
+}
+
+.ocean-info h3 {
+    color: #55e5ed;
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+.ocean-info p {
+    color: #e1f5fa;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+@media (max-width: 800px) {
+    .oceans-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .oceans-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* МОРСКИЕ ЖИВОТНЫЕ */
+
+.animals-section {
+    padding: 70px 7%;
+    background: #061e35;
+    text-align: center;
+}
+
+.animals-section h2 {
+    color: white;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.animals-subtitle {
+    color: #a9dce9;
+    margin-bottom: 40px;
+}
+
+.animals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.animal-card {
+    background: #104b68;
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: left;
+    transition: 0.35s;
+    border: 1px solid rgba(100,220,240,0.2);
+}
+
+.animal-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 12px 30px rgba(0,200,220,0.2);
+}
+
+.animal-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.animal-info {
+    padding: 23px;
+}
+
+.animal-info h3 {
+    color: #55e5ed;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.animal-info p {
+    color: #e1f5fa;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+@media (max-width: 800px) {
+    .animals-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .animals-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ЗАЩИТА ОКЕАНА */
+
+.protect-section {
+    padding: 75px 7%;
+    text-align: center;
+    background: linear-gradient(180deg, #082b43, #061e35);
+}
+
+.protect-section h2 {
+    color: white;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.protect-intro {
+    color: #a9dce9;
+    margin-bottom: 40px;
+    font-size: 17px;
+}
+
+.protect-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.protect-card {
+    background: #104b68;
+    padding: 35px 25px;
+    border-radius: 22px;
+    border: 1px solid rgba(100,220,240,0.2);
+    transition: 0.3s;
+}
+
+.protect-card:hover {
+    transform: translateY(-8px);
+    background: #126783;
+}
+
+.protect-icon {
+    font-size: 48px;
+    margin-bottom: 18px;
+}
+
+.protect-card h3 {
+    color: #55e5ed;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.protect-card p {
+    color: #e1f5fa;
+    line-height: 1.7;
+}
+
+.protect-message {
+    max-width: 850px;
+    margin: 45px auto 0;
+    padding: 35px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #087b91, #13a9ae);
+    color: white;
+}
+
+.protect-message h3 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.protect-message p {
+    line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+    .protect-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* НАВИГАЦИОННОЕ МЕНЮ */
+
+.ocean-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 22px 6%;
+    background: #041827;
+    border-bottom: 1px solid rgba(85,229,237,0.3);
+}
+
+.ocean-logo {
+    color: #55e5ed;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.ocean-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.ocean-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.ocean-nav a:hover {
+    color: #55e5ed;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (max-width: 700px) {
+    .ocean-header {
+        justify-content: center;
+    }
+
+    .ocean-nav {
+        justify-content: center;
+    }
+}

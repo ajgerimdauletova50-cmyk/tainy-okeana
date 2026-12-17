@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тайны океана</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🌊 ТАЙНЫ ОКЕАНА</div>
+
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="ocean.html">Океаны</a>
+        <a href="#about">О проекте</a>
+        <a href="#facts">Факты</a>
+        <a href="quiz.html">Тест</a>
+    </nav>
+</header>
+<div class="bubbles">
+    <span style="--left:10%;--size:18px;--speed:5s;--delay:0s"></span>
+    <span style="--left:25%;--size:25px;--speed:7s;--delay:1s"></span>
+    <span style="--left:40%;--size:12px;--speed:6s;--delay:2s"></span>
+    <span style="--left:55%;--size:20px;--speed:8s;--delay:0.5s"></span>
+    <span style="--left:70%;--size:15px;--speed:5s;--delay:2s"></span>
+    <span style="--left:85%;--size:25px;--speed:9s;--delay:1s"></span>
+    <span style="--left:95%;--size:12px;--speed:6s;--delay:3s"></span>
+</div>
+<main class="hero">
+    <div class="hero-content">
+        <p class="subtitle">ПОГРУЗИСЬ В НЕИЗВЕДАННОЕ</p>
+
+        <h1>ТАЙНЫ<br>ГЛУБИНЫ</h1>
+
+        <p class="description">
+            Открой удивительный мир океанов,
+            познакомься с морскими обитателями
+            и узнай секреты подводного мира.
+        </p>
+
+        <a href="ocean.html" class="btn">
+            Исследовать океан →
+        </a>
+    </div>
+</main>
+<section class="search-section">
+    <h2>Что ты хочешь узнать?</h2>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Например, дельфины..."
+        >
+
+        <button onclick="searchSite()">Найти</button>
+    </div>
+
+    <p id="searchResult"></p>
+</section>
+<section id="about">
+    <h2>Мир, скрытый под водой</h2>
+    <p>
+        Океан хранит множество загадок.
+        Его глубины населены удивительными
+        существами и скрывают невероятные тайны.
+    </p>
+</section>
+
+<section id="facts">
+    <h2>Интересные факты</h2>
+    <p>Океаны покрывают большую часть поверхности нашей планеты.</p>
+</section>
+
+<footer>
+    © 2026 Тайны океана
+</footer>
+
+<script src="script.js"></script>
+<section id="slider" class="ocean-slider">
+    <h2>Путешествие по океану</h2>
+
+    <div class="slider">
+        <button class="slider-btn prev" onclick="changeSlide(-1)">❮</button>
+
+        <div class="slide active">
+           <img src="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=1200" alt="Морская черепаха">
+            <div class="slide-text">
+                <h3>Загадочный подводный мир</h3>
+                <p>Открой удивительную красоту океана.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+           <img src="https://images.unsplash.com/photo-1570481662006-a3a1374699e8?w=1200" alt="Дельфины">
+            <div class="slide-text">
+                <h3>Морские обитатели</h3>
+                <p>Познакомься с удивительными животными океана.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=1200" alt="Кит">
+            <div class="slide-text">
+                <h3>Бескрайний океан</h3>
+                <p>Мир, полный загадок и открытий.</p>
+            </div>
+        </div>
+
+        <button class="slider-btn next" onclick="changeSlide(1)">❯</button>
+    </div>
+</section>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function changeSlide(direction) {
+    slides[currentSlide].classList.remove("active");
+
+    currentSlide = (currentSlide + direction + slides.length) % slides.length;
+
+    slides[currentSlide].classList.add("active");
+}
+</script>
+<section class="facts-section">
+    <h2>Удивительные факты об океане</h2>
+    <p class="facts-intro">
+        Океан хранит множество загадок. Узнай, насколько удивителен подводный мир!
+    </p>
+
+    <div class="facts-container">
+
+        <div class="fact-card">
+            <div class="fact-icon">🌊</div>
+            <h3>Самый большой океан</h3>
+            <p>Тихий океан — крупнейший океан планеты. Он занимает огромную часть поверхности Земли.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="fact-icon">✨</div>
+            <h3>Светящийся океан</h3>
+            <p>Некоторые морские организмы способны светиться в темноте благодаря биолюминесценции.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="fact-icon">🐋</div>
+            <h3>Гиганты океана</h3>
+            <p>Синий кит — самое крупное известное животное на Земле.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="fact-icon">🐠</div>
+            <h3>Подводные города</h3>
+            <p>Коралловые рифы служат домом для огромного количества морских организмов.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="fact-icon">🔵</div>
+            <h3>Глубины океана</h3>
+            <p>Марианская впадина — самая глубокая известная океаническая впадина.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="fact-icon">🌍</div>
+            <h3>Океан и жизнь</h3>
+            <p>Морские микроорганизмы, включая фитопланктон, играют огромную роль в производстве кислорода на Земле.</p>
+        </div>
+
+    </div>
+</section>
+<section class="quiz-section">
+    <h2>Проверь свои знания!</h2>
+    <p>Ответь на 5 вопросов об удивительном мире океанов.</p>
+
+    <div class="quiz-box">
+        <h3 id="question">Вопрос появится здесь</h3>
+
+        <div id="answers" class="answers"></div>
+
+        <p id="quiz-result"></p>
+
+        <button id="next-question" onclick="nextQuestion()">
+            Следующий вопрос
+        </button>
+    </div>
+</section>
+
+<script>
+const quizQuestions = [
+    {
+        question: "Какой океан самый большой?",
+        answers: ["Атлантический", "Тихий", "Индийский"],
+        correct: 1
+    },
+    {
+        question: "Какое животное самое крупное на Земле?",
+        answers: ["Акула", "Дельфин", "Синий кит"],
+        correct: 2
+    },
+    {
+        question: "Как называется самая глубокая известная океаническая впадина?",
+        answers: ["Марианская", "Японская", "Курильская"],
+        correct: 0
+    },
+    {
+        question: "Как называются организмы, способные светиться?",
+        answers: ["Биолюминесцентные", "Пустынные", "Наземные"],
+        correct: 0
+    },
+    {
+        question: "Где живут кораллы?",
+        answers: ["В лесах", "В морской воде", "В пустыне"],
+        correct: 1
+    }
+];
+
+let questionIndex = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+    answered = false;
+
+    const question = quizQuestions[questionIndex];
+
+    document.getElementById("question").textContent =
+        question.question;
+
+    document.getElementById("quiz-result").textContent = "";
+
+    document.getElementById("next-question").textContent =
+        "Следующий вопрос";
+
+    const answersBox = document.getElementById("answers");
+    answersBox.innerHTML = "";
+
+    question.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+
+        button.textContent = answer;
+
+        button.onclick = () => checkAnswer(index, button);
+
+        answersBox.appendChild(button);
+    });
+}
+
+function checkAnswer(index, button) {
+    if (answered) return;
+
+    answered = true;
+
+    const question = quizQuestions[questionIndex];
+    const buttons = document.querySelectorAll("#answers button");
+
+    buttons.forEach((item, i) => {
+        item.disabled = true;
+
+        if (i === question.correct) {
+            item.classList.add("correct");
+        }
+    });
+
+    if (index === question.correct) {
+        score++;
+        document.getElementById("quiz-result").textContent =
+            "Правильно! Отличный результат!";
+    } else {
+        document.getElementById("quiz-result").textContent =
+            "Не совсем! Правильный ответ выделен.";
+    }
+}
+
+function nextQuestion() {
+    if (!answered) {
+        document.getElementById("quiz-result").textContent =
+            "Сначала выбери ответ!";
+        return;
+    }
+
+    questionIndex++;
+
+    if (questionIndex < quizQuestions.length) {
+        showQuestion();
+    } else {
+        document.getElementById("question").textContent =
+            "Викторина завершена!";
+
+        document.getElementById("answers").innerHTML = "";
+
+        document.getElementById("quiz-result").textContent =
+            "Твой результат: " + score + " из 5 баллов.";
+
+        document.getElementById("next-question").textContent =
+            "Пройти ещё раз";
+
+        document.getElementById("next-question").onclick = restartQuiz;
+    }
+}
+
+function restartQuiz() {
+    questionIndex = 0;
+    score = 0;
+
+    document.getElementById("next-question").onclick = nextQuestion;
+
+    showQuestion();
+}
+
+showQuestion();
+</script>
+<section class="oceans-section">
+    <h2>Исследуй пять океанов Земли</h2>
+    <p class="oceans-subtitle">
+        Каждый океан уникален и хранит свои тайны.
+    </p>
+
+    <div class="oceans-grid">
+
+        <div class="ocean-card">
+            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800" alt="Тихий океан">
+            <div class="ocean-info">
+                <h3>Тихий океан</h3>
+                <p>Самый большой и глубокий океан нашей планеты. Здесь находится Марианская впадина.</p>
+            </div>
+        </div>
+
+        <div class="ocean-card">
+            <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=800" alt="Атлантический океан">
+            <div class="ocean-info">
+                <h3>Атлантический океан</h3>
+                <p>Второй по площади океан, известный своими мощными течениями и разнообразием морской жизни.</p>
+            </div>
+        </div>
+
+        <div class="ocean-card">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800" alt="Индийский океан">
+            <div class="ocean-info">
+                <h3>Индийский океан</h3>
+                <p>Самый тёплый из крупных океанов, омывающий берега Африки, Азии и Австралии.</p>
+            </div>
+        </div>
+
+        <div class="ocean-card">
+            <img src="images/arctic.jpg" alt="Северный Ледовитый океан">
+            <div class="ocean-info">
+                <h3>Северный Ледовитый океан</h3>
+                <p>Самый маленький океан, значительная часть которого покрыта морским льдом.</p>
+            </div>
+        </div>
+
+        <div class="ocean-card">
+           <img src="images/southern.jpg" alt="Южный океан">
+            <div class="ocean-info">
+                <h3>Южный океан</h3>
+                <p>Окружает Антарктиду и известен холодными водами и мощным течением.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+<section class="animals-section">
+    <h2>Обитатели подводного мира</h2>
+    <p class="animals-subtitle">
+        Познакомься с удивительными жителями океана.
+    </p>
+
+    <div class="animals-grid">
+
+        <div class="animal-card">
+            <img src="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=800" alt="Морская черепаха">
+            <div class="animal-info">
+                <h3>Морская черепаха</h3>
+                <p>Спокойный морской путешественник, который может преодолевать огромные расстояния.</p>
+            </div>
+        </div>
+
+        <div class="animal-card">
+            <img src="https://images.unsplash.com/photo-1570481662006-a3a1374699e8?w=800" alt="Дельфин">
+            <div class="animal-info">
+                <h3>Дельфин</h3>
+                <p>Умное морское млекопитающее, которое общается с помощью звуков и сигналов.</p>
+            </div>
+        </div>
+
+        <div class="animal-card">
+           <img src="https://images.unsplash.com/photo-1501561942-ec1065e470aa?w=800" alt="Медуза">
+            <div class="animal-info">
+                <h3>Медуза</h3>
+                <p>Удивительное животное с прозрачным телом, которое плавно движется в воде.</p>
+            </div>
+        </div>
+
+        <div class="animal-card">
+            <img src="https://images.unsplash.com/photo-1642702020632-7b15c5c67a21?w=800" alt="Осьминог">
+            <div class="animal-info">
+                <h3>Осьминог</h3>
+                <p>Очень необычный обитатель океана с восемью щупальцами и развитой нервной системой.</p>
+            </div>
+        </div>
+
+        <div class="animal-card">
+            <img src="https://images.unsplash.com/photo-1524704654690-b56c05c78a00?w=800" alt="Коралловые рыбы">
+            <div class="animal-info">
+                <h3>Тропические рыбы</h3>
+                <p>Яркие жители коралловых рифов, среди которых встречаются сотни разных видов.</p>
+            </div>
+        </div>
+
+        <div class="animal-card">
+           <img src="https://images.unsplash.com/photo-1760048378974-4967a507508d?w=800" alt="Кит">
+            <div class="animal-info">
+                <h3>Киты</h3>
+                <p>Морские гиганты, которые совершают удивительные путешествия через океаны.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+<section class="protect-section">
+    <h2>Защити наш океан</h2>
+
+    <p class="protect-intro">
+        Океан — удивительный мир, который нуждается в нашей заботе.
+    </p>
+
+    <div class="protect-grid">
+
+        <div class="protect-card">
+            <div class="protect-icon">♻</div>
+            <h3>Меньше пластика</h3>
+            <p>Используй многоразовые сумки и бутылки. Не оставляй пластиковый мусор на природе.</p>
+        </div>
+
+        <div class="protect-card">
+            <div class="protect-icon">🐢</div>
+            <h3>Береги животных</h3>
+            <p>Не беспокой морских обитателей и поддерживай программы защиты редких видов.</p>
+        </div>
+
+        <div class="protect-card">
+            <div class="protect-icon">🌊</div>
+            <h3>Чистые берега</h3>
+            <p>Не оставляй мусор на пляжах и участвуй в экологических акциях.</p>
+        </div>
+
+    </div>
+
+    <div class="protect-message">
+        <h3>Будущее океана зависит от наших действий!</h3>
+        <p>Даже маленькие поступки помогают сохранить морскую жизнь.</p>
+    </div>
+</section>
+<header class="ocean-header">
+    <div class="ocean-logo">ТАЙНЫ ОКЕАНА</div>
+
+    <nav class="ocean-nav">
+</body>
+<header class="ocean-header">
+    <div class="ocean-logo">ТАЙНЫ ОКЕАНА</div>
+
+    <nav class="ocean-nav">
+        <a href="#home">Главная</a>
+        <a href="#slider">Путешествие</a>
+        <a href="#facts">Факты</a>
+        <a href="#oceans">Океаны</a>
+        <a href="#animals">Животные</a>
+        <a href="#protect">Защита</a>
+    </nav>
+</header>
+</html>
